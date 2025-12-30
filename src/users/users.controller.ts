@@ -1,4 +1,4 @@
-import { Body, Controller, Get, Post } from '@nestjs/common';
+import { Body, Controller, Get, Post, Query } from '@nestjs/common';
 import { UsersService } from './users.service';
 import { CreateUser } from './entity/create-user.entity';
 
@@ -18,6 +18,14 @@ export class UsersController {
   async createUser(@Body() createUser: CreateUser) {
     return {
       create: await this.usersService.createUser(createUser),
+    };
+  }
+
+  //This is for testing. IT WILL NOT BE CONTAINTED IN THE PRODUCTION
+  @Get('get-by-id')
+  async getUserById(@Query('id') id: string) {
+    return {
+      getUserById: await this.usersService.getUserById(id),
     };
   }
 }
